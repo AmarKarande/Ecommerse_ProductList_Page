@@ -1,24 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import { initialProducts } from "./data/products";
+import { useCart } from "./hooks/useCart";
+import { useProductFilters } from "./hooks/useProductFilters";
+import Layout from "./components/layout/layout";
+import ProductFilters from "./components/product/ProductFilters";
+import ProductGrid from "./components/product/ProductGrid";
 
 function App() {
+  const cartProps = useCart();
+  const filterProps = useProductFilters(initialProducts);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Layout cartProps={cartProps}>
+      <div className="flex flex-col md:flex-row gap-6">
+        {/* Left sidebar with filters */}
+        <div className="md:w-64">
+          <ProductFilters filterProps={filterProps} />
+        </div>
+
+        {/* Product grid */}
+        <div className="flex-1">
+          <ProductGrid
+            products={filterProps.filteredProducts}
+            addToCart={cartProps.addToCart}
+          />
+        </div>
+      </div>
+    </Layout>
   );
 }
 
